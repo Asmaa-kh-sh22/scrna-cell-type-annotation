@@ -89,4 +89,4 @@ This project is released under the [MIT License](LICENSE).
 ## Citation
 
 If you use this pipeline, please cite:
-Zenodo DOI: https://doi.org/10.5281/zenodo.20341329
+Zenodo DOI: https://doi.org/10.5281/zenodo.20341328
