@@ -3,6 +3,7 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-green)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Status](https://img.shields.io/badge/Status-Under%20Review-orange)
+[![DOI](https://zenodo.org/badge/github/1246454801.svg)](https://doi.org/10.5281/zenodo.20341328)
 
 ## Overview
 
