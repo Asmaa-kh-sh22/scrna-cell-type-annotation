@@ -16,7 +16,7 @@ from google.colab import drive
 drive.mount('/content/drive')
 
 # ── Load dataset ─────────────────────────────────────────────────────────────
-file_path = '/content/drive/MyDrive/Single-Cell Annotation Dataset/ts_pancreas.h5ad'
+file_path = 'data'
 adata = sc.read_h5ad(file_path)
 print("Dataset loaded successfully!")
 
