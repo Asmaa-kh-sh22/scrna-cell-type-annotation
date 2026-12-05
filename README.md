@@ -41,14 +41,14 @@ Stratified 5-fold cross-validation, mean ± standard deviation:
 | KNN (cosine, k=15) | 0.954 ± 0.003 | 0.714 ± 0.038 | 0.666 ± 0.028 | 0.673 ± 0.028 |
 | Random Forest (400 trees) | 0.967 ± 0.003 | 0.676 ± 0.025 | 0.674 ± 0.022 | 0.673 ± 0.023 |
 | SVM on raw HVGs (ablation) | 0.950 ± 0.002 | 0.750 ± 0.052 | 0.728 ± 0.038 | 0.732 ± 0.045 |
-| Transformer (self-supervised) | 0.950 ± 0.004 | 0.761 ± 0.062 | 0.858 ± 0.063 | 0.776 ± 0.056 |
-| **Transformer + SVM (Hybrid)** | 0.963 ± 0.001 | **0.802 ± 0.069** | 0.800 ± 0.049 | **0.792 ± 0.054** |
+| Transformer (self-supervised) | 0.950 ± 0.002 | 0.748 ± 0.046 | **0.838 ± 0.044** | 0.763 ± 0.039 |
+| **Transformer + SVM (Hybrid)** | 0.964 ± 0.002 | **0.791 ± 0.061** | 0.785 ± 0.046 | **0.776 ± 0.046** |
 
-Wilcoxon signed-rank tests (5 folds): Hybrid vs KNN and Hybrid vs Random Forest, W = 0, p = 0.0625 (the minimum achievable with 5 folds); Hybrid vs Transformer, W = 3, p = 0.3125 (not significant).
+Wilcoxon signed-rank tests (5 folds): Hybrid vs KNN and Hybrid vs Random Forest, W = 0, p = 0.0625 (the minimum achievable with 5 folds).
 
 ## Reproducibility
 
-The Transformer encoder is pretrained from a random initialization and is not seeded, so its results (and the hybrid's, which uses its embeddings) vary slightly between runs. The table above reports one complete run.
+The Transformer encoder is pretrained from a random initialization and is not seeded, so its results (and the hybrid's, which uses its embeddings) vary slightly between runs. KNN, Random Forest and the SVM baseline use a fixed seed (42) for the cross-validation splits. The table above reports the run used in the paper.
 
 ## Repository Structure
 
@@ -71,9 +71,9 @@ scrna-cell-type-annotation/
 ## How to Run
 
 ### Google Colab (Recommended)
-Open `notebook/Cell_type_annotation.ipynb` directly in Google Colab with a T4 GPU runtime.
-
-**Note**: This code is designed for Google Colab and requires Google Drive for dataset access. Local execution is not supported without modifying the file paths and removing Colab-specific imports.
+1. Open `notebook/Cell_type_annotation.ipynb` in Google Colab with a T4 GPU runtime.
+2. Download the dataset (see above) and upload it to `data/ts_pancreas.h5ad` in the Colab Files panel.
+3. Run all cells.
 
 ## Environment
 
