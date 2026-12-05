@@ -70,10 +70,16 @@ scrna-cell-type-annotation/
 
 ## How to Run
 
+This code was developed and tested on **Google Colab**. It uses Colab-specific features (Google Drive mounting and `/content/` paths), so local execution is not supported without editing the file paths and removing the `google.colab` imports.
+
 ### Google Colab (Recommended)
 1. Open `notebook/Cell_type_annotation.ipynb` in Google Colab with a T4 GPU runtime.
 2. Download the dataset (see above) and upload it to `data/ts_pancreas.h5ad` in the Colab Files panel.
-3. Run all cells.
+3. Also copy the dataset to your Google Drive at `MyDrive/Single-Cell Annotation Dataset/ts_pancreas.h5ad`. Later cells of the notebook load it from there.
+4. Run all cells and allow Drive access when asked. The Transformer checkpoint is saved to `MyDrive/transformer_checkpoint.pt`.
+
+### Python scripts
+The `.py` scripts (`01`–`06`) are exported from the notebook, in the same order. They contain Colab and Google Drive paths (for example `/content/drive` in `01_load_explore.py` and `/content/transformer_encoder.pt` in `04_transformer.py`). Update these paths before running them anywhere other than Colab.
 
 ## Environment
 
