@@ -10,7 +10,7 @@
 This repository contains the code for the paper:
 
 > **Benchmarking Classical and Transformer-Based Models for Cell Type Annotation in Single-Cell RNA Sequencing**
-> Afrah Sulaih AL-Malki, Asmaa Khalid AL-Shumrani, Walaa Salim AL-Fahmi, Tahani M. Alsubait
+> Afrah Sulaih Almalki, Asmaa Khalid Alshumrani, Walaa Salim Alfahmi, Tahani M. Alsubait
 
 We benchmark four models across three categories, plus an ablation baseline, for automated cell type annotation in scRNA-seq data:
 
