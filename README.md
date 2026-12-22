@@ -1,99 +1,80 @@
 # Benchmarking Classical and Transformer-Based Models for Cell Type Annotation in Single-Cell RNA Sequencing
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-green)](https://www.python.org/)
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-green)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Status](https://img.shields.io/badge/Status-Under%20Review-orange)
-[![DOI](https://zenodo.org/badge/github/1246454801.svg)](https://doi.org/10.5281/zenodo.20341328)
+![Status](https://img.shields.io/badge/Status-Under%20Revision-orange)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20341328.svg)](https://doi.org/10.5281/zenodo.20341328)
 
 ## Overview
 
-This repository contains the code for the paper:
+Code and results for the paper:
 
-> **Benchmarking Classical and Transformer-Based Models for Cell Type Annotation in Single-Cell RNA Sequencing**
+> **Benchmarking classical and Transformer-based models for cell type annotation in single-cell RNA sequencing: a leakage-free benchmarking study**
 > Afrah Sulaih Almalki, Asmaa Khalid Alshumrani, Walaa Salim Alfahmi, Tahani M. Alsubait
 
-We benchmark four models across three categories, plus an ablation baseline, for automated cell type annotation in scRNA-seq data:
+All preprocessing that looks across cells (gene filter, HVG selection, scaling, PCA) and the Transformer pretraining are fitted on the training cells of each fold only. Hyperparameters are tuned on an inner split of the training cells.
 
-| Model | Category |
+Models compared (macro F1 is reported per tissue):
+
+| Model | Description |
 |---|---|
-| K-Nearest Neighbors (KNN) | Classical ML |
-| Random Forest (RF) | Classical ML |
-| SVM on raw HVGs | Ablation Baseline |
-| Self-Supervised Transformer | Deep Learning |
-| Transformer + SVM (Hybrid) | Hybrid |
+| HVG + LR / SVM | Logistic regression or linear SVM on 2000 scaled HVGs |
+| PCA + LR / SVM | The same classifiers on 256 principal components |
+| Random encoder + LR / SVM | Transformer encoder with random weights (no pretraining) |
+| Pretrained encoder + LR / SVM | Transformer encoder pretrained by masked gene-value reconstruction inside each training fold (the LR version is the "probe", the SVM version the "hybrid") |
+| KNN, Random Forest | Classical baselines on HVGs |
+| CellTypist | Established tool, retrained inside every training fold |
 
-## Dataset
+## Datasets
 
-We use the **Tabula Sapiens pancreas dataset** (`ts_pancreas.h5ad`), available from the [Tabula Sapiens Consortium](https://tabula-sapiens-portal.ds.czbiohub.org/).
+Tabula Sapiens **pancreas** (14140 cells, 19 classes after merging classes with fewer than 5 cells, 3 donors) and **liver**, from the [Tabula Sapiens Consortium](https://tabula-sapiens-portal.ds.czbiohub.org/) / CELLxGENE Discover. Data files are not included because of their size. Download them and set the paths in the notebooks.
 
-- 14,140 cells × 61,759 genes
-- 23 cell types with pronounced class imbalance
+## Evaluation
 
-> The dataset file is not included in this repository due to its size. Download it and place it at:
-> `data/ts_pancreas.h5ad`
+- Pancreas: repeated stratified 5-fold cross-validation (2 repeats), leave-one-donor-out (TSP1, TSP9), and 5 pretraining seeds on one fixed split.
+- Liver: stratified 5-fold cross-validation and leave-one-donor-out.
+- Statistics: Nadeau-Bengio corrected resampled t-test with Holm correction.
 
-## Results
+The main results tables are in `results/` (`Paper_tables.xlsx` and CSV files, including per-class F1 for both tissues).
 
-Stratified 5-fold cross-validation, mean ± standard deviation:
-
-| Model | Accuracy | Precision (Macro) | Recall (Macro) | F1 (Macro) |
-|---|---|---|---|---|
-| KNN (cosine, k=15) | 0.954 ± 0.003 | 0.714 ± 0.038 | 0.666 ± 0.028 | 0.673 ± 0.028 |
-| Random Forest (400 trees) | 0.967 ± 0.003 | 0.676 ± 0.025 | 0.674 ± 0.022 | 0.673 ± 0.023 |
-| SVM on raw HVGs (ablation) | 0.950 ± 0.002 | 0.750 ± 0.052 | 0.728 ± 0.038 | 0.732 ± 0.045 |
-| Transformer (self-supervised) | 0.950 ± 0.002 | 0.748 ± 0.046 | **0.838 ± 0.044** | 0.763 ± 0.039 |
-| **Transformer + SVM (Hybrid)** | 0.964 ± 0.002 | **0.791 ± 0.061** | 0.785 ± 0.046 | **0.776 ± 0.046** |
-
-Wilcoxon signed-rank tests (5 folds): Hybrid vs KNN and Hybrid vs Random Forest, W = 0, p = 0.0625 (the minimum achievable with 5 folds).
-
-## Reproducibility
-
-The Transformer encoder is pretrained from a random initialization and is not seeded, so its results (and the hybrid's, which uses its embeddings) vary slightly between runs. KNN, Random Forest and the SVM baseline use a fixed seed (42) for the cross-validation splits. The table above reports the run used in the paper.
-
-## Repository Structure
+## Repository structure
 
 ```
 scrna-cell-type-annotation/
-│
 ├── README.md
 ├── LICENSE
-├── requirements.txt
-├── notebook/
-│   └── Cell_type_annotation.ipynb    # Full Colab notebook (recommended)
-├── 01_load_explore.py                # Data loading and exploration
-├── 02_preprocessing.py               # Filtering, normalization, HVG selection
-├── 03_knn_rf_cv.py                   # KNN and Random Forest with 5-fold CV
-├── 04_transformer.py                 # Self-supervised Transformer pretraining
-├── 05_hybrid_transformer_svm.py      # Hybrid Transformer + SVM model
-└── 06_ablation_svm_raw.py            # SVM on raw HVGs ablation baseline
+├── notebooks/
+│   ├── 01_pancreas_leakage_free_benchmark.ipynb   # pancreas: CV, donor-held-out, seed variability
+│   └── 02_liver_and_celltypist.ipynb               # liver (MODE='tissue2') and CellTypist on pancreas (MODE='pancreas_celltypist')
+├── results/                                        # result tables and per-class CSVs
+└── figures/                                        # Figures 1-6 of the paper
 ```
 
-## How to Run
+## How to run
 
-This code was developed and tested on **Google Colab**. It uses Colab-specific features (Google Drive mounting and `/content/` paths), so local execution is not supported without editing the file paths and removing the `google.colab` imports.
+The notebooks were developed on **Google Colab** (NVIDIA T4 GPU) and use Google Drive paths.
 
-### Google Colab (Recommended)
-1. Open `notebook/Cell_type_annotation.ipynb` in Google Colab with a T4 GPU runtime.
-2. Download the dataset (see above) and upload it to `data/ts_pancreas.h5ad` in the Colab Files panel.
-3. Also copy the dataset to your Google Drive at `MyDrive/Single-Cell Annotation Dataset/ts_pancreas.h5ad`. Later cells of the notebook load it from there.
-4. Run all cells and allow Drive access when asked. The Transformer checkpoint is saved to `MyDrive/transformer_checkpoint.pt`.
+1. Open a notebook in Colab with a T4 GPU runtime.
+2. Download the pancreas and liver `.h5ad` files and put them in your Drive.
+3. Edit `DATA_PATH` and `OUT_DIR` (notebook 01) or `PATHS` and `OUTS` (notebook 02) in the Settings cell. In notebook 02 the liver file is called `ts_tissue2.h5ad`.
+4. Run the cells in order. Finished folds are saved, so after a disconnect run the cells again and they continue. Set `QUICK_TEST = True` for a 10-minute dry run.
 
-### Python scripts
-The `.py` scripts (`01`–`06`) are exported from the notebook, in the same order. They contain Colab and Google Drive paths (for example `/content/drive` in `01_load_explore.py` and `/content/transformer_encoder.pt` in `04_transformer.py`). Update these paths before running them anywhere other than Colab.
+The Transformer is seeded in every fold (the seed is saved with the results), so runs can be repeated.
 
 ## Environment
 
 - Platform: Google Colab (NVIDIA T4 GPU), Linux
-- Python 3.12
-- Scanpy v1.12.1, AnnData v0.12.16
-- PyTorch v2.11.0
-- Scikit-learn v1.6.1
+- Python 3.13
+- Scanpy 1.13.1
+- PyTorch 2.14.1
+- scikit-learn 1.6.1
+- CellTypist
 
 ## License
 
-This project is released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
 
 ## Citation
 
-If you use this pipeline, please cite:
+If you use this code, please cite the paper and the archived release:
 Zenodo DOI: https://doi.org/10.5281/zenodo.20341328
