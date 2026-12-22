@@ -3,7 +3,7 @@
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-green)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Status](https://img.shields.io/badge/Status-Under%20Revision-orange)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20341328.svg)](https://doi.org/10.5281/zenodo.20341328)
+[![DOI](https://zenodo.org/badge/github/1246454801.svg)](https://doi.org/10.5281/zenodo.20341328)
 
 ## Overview
 
@@ -77,4 +77,5 @@ Released under the [MIT License](LICENSE).
 ## Citation
 
 If you use this code, please cite the paper and the archived release:
-Zenodo DOI: https://doi.org/10.5281/zenodo.20341328
+
+- This version (v2.0.0): https://doi.org/10.5281/zenodo.25536814
