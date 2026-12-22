@@ -1,0 +1,3 @@
+Dataset,Cells analysed,Cell types (classes),Merged into Rare_Other,Donors (cells),Sequencing method (cells),Cross-validation,Held-out donors
+Pancreas,"14,140",19,"5 types, 8 cells","TSP9 (7,057), TSP1 (7,042), TSP27 (41)","10x (14,140)",10 folds (2 repeats of 5-fold),"TSP1, TSP9"
+Liver,"15,047",24,none,"TSP19 (5,351), TSP14 (4,704), TSP6 (3,547), TSP17 (1,445)","10x (14,487), Smart-seq2 (560)",5 folds (1 repeat of 5-fold),"TSP14, TSP17, TSP19, TSP6"

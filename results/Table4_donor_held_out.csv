@@ -1,0 +1,12 @@
+Model,Pancreas: TSP1 held out,Pancreas: TSP9 held out,Pancreas: mean,Liver: TSP14 held out,Liver: TSP17 held out,Liver: TSP19 held out,Liver: TSP6 held out,Liver: mean
+HVG + logistic regression,0.741,0.617,0.679,0.609,0.650,0.625,0.593,0.619
+HVG + linear SVM,0.699,0.498,0.598,not run,not run,not run,not run,not run
+PCA + logistic regression,0.704,0.622,0.663,0.590,0.643,0.613,0.593,0.610
+PCA + linear SVM,0.679,0.624,0.651,not run,not run,not run,not run,not run
+Random encoder + LR,0.468,0.473,0.471,0.359,0.477,0.436,0.379,0.412
+Random encoder + SVM,0.442,0.475,0.459,0.361,0.484,0.456,0.351,0.413
+Pretrained encoder + LR (probe),0.590,0.442,0.516,0.527,0.586,0.528,0.474,0.529
+Pretrained encoder + SVM (hybrid),0.617,0.437,0.527,0.523,0.567,0.553,0.493,0.534
+KNN,0.619,0.498,0.559,0.581,0.601,0.588,0.497,0.567
+Random forest,0.620,0.478,0.549,0.557,0.526,0.557,0.484,0.531
+CellTypist,0.499,0.385,0.442,0.559,0.415,0.512,0.454,0.485
