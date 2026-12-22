@@ -10,7 +10,7 @@
 Code and results for the paper:
 
 > **Benchmarking classical and Transformer-based models for cell type annotation in single-cell RNA sequencing: a leakage-free benchmarking study**
-> Afrah Sulaih Almalki, Asmaa Khalid Alshumrani, Walaa Salim Alfahmi, Tahani M. Alsubait
+> Afrah Almalki, Asmaa Alshumrani, Walaa Alfahmi, Tahani M. Alsubait
 
 All preprocessing that looks across cells (gene filter, HVG selection, scaling, PCA) and the Transformer pretraining are fitted on the training cells of each fold only. Hyperparameters are tuned on an inner split of the training cells.
 
