@@ -1,0 +1,11 @@
+model,mean,sd,ci_lo,ci_hi
+Autoencoder+LR,0.783,0.052,0.714,0.852
+Autoencoder+SVM,0.765,0.040,0.712,0.818
+HVG+LR,0.797,0.037,0.747,0.846
+PCA+LR,0.782,0.033,0.739,0.826
+Pretrained+LR,0.769,0.046,0.708,0.831
+Pretrained+SVM,0.759,0.047,0.696,0.823
+RandInit+LR,0.688,0.047,0.626,0.751
+RandInit+SVM,0.692,0.041,0.638,0.747
+ShuffledOrder+LR,0.742,0.042,0.686,0.798
+ShuffledOrder+SVM,0.742,0.037,0.692,0.791
