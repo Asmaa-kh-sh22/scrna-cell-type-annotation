@@ -1,0 +1,28 @@
+score_version,model,n_runs,macro_F1_mean,macro_F1_sd_over_seeds,accuracy,F1_human1,F1_human2,F1_human3,F1_human4
+main,KNN,1,0.834,,0.785,0.831,0.708,0.828,0.755
+main,PCA + LR,1,0.784,,0.717,0.773,0.731,0.763,0.736
+main,HVG + LR,1,0.766,,0.732,0.711,0.735,0.724,0.742
+main,Random forest,1,0.746,,0.763,0.739,0.710,0.707,0.713
+main,Pretrained + SVM (hybrid),5,0.632,0.053,0.632,0.658,0.587,0.543,0.564
+main,Pretrained + LR (probe),5,0.620,0.061,0.569,0.654,0.586,0.534,0.541
+main,Random encoder + SVM,5,0.453,0.024,0.494,0.494,0.392,0.365,0.404
+main,CellTypist,1,0.428,,0.308,0.403,0.479,0.356,0.411
+main,Random encoder + LR,5,0.381,0.024,0.398,0.409,0.337,0.297,0.307
+no_stellate,KNN,1,0.818,,0.776,0.811,0.671,0.819,0.722
+no_stellate,PCA + LR,1,0.794,,0.714,0.776,0.722,0.787,0.731
+no_stellate,HVG + LR,1,0.750,,0.726,0.688,0.703,0.718,0.708
+no_stellate,Random forest,1,0.719,,0.755,0.707,0.673,0.685,0.673
+no_stellate,Pretrained + SVM (hybrid),5,0.621,0.052,0.620,0.639,0.556,0.540,0.536
+no_stellate,Pretrained + LR (probe),5,0.599,0.061,0.551,0.625,0.547,0.518,0.508
+no_stellate,Random encoder + SVM,5,0.451,0.021,0.499,0.506,0.363,0.373,0.368
+no_stellate,CellTypist,1,0.469,,0.307,0.444,0.485,0.440,0.461
+no_stellate,Random encoder + LR,5,0.385,0.013,0.404,0.415,0.319,0.308,0.288
+stellate_or_fib,KNN,1,0.834,,0.785,0.831,0.708,0.828,0.755
+stellate_or_fib,PCA + LR,1,0.784,,0.717,0.773,0.731,0.763,0.736
+stellate_or_fib,HVG + LR,1,0.766,,0.732,0.711,0.735,0.724,0.742
+stellate_or_fib,Random forest,1,0.746,,0.763,0.739,0.710,0.707,0.713
+stellate_or_fib,Pretrained + SVM (hybrid),5,0.632,0.052,0.632,0.658,0.587,0.544,0.564
+stellate_or_fib,Pretrained + LR (probe),5,0.620,0.060,0.569,0.654,0.586,0.534,0.541
+stellate_or_fib,Random encoder + SVM,5,0.454,0.023,0.495,0.495,0.394,0.366,0.405
+stellate_or_fib,CellTypist,1,0.428,,0.308,0.403,0.479,0.356,0.411
+stellate_or_fib,Random encoder + LR,5,0.382,0.024,0.398,0.410,0.338,0.297,0.307
