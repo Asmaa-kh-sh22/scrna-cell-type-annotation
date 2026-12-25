@@ -88,5 +88,5 @@ Released under the [MIT License](LICENSE).
 
 If you use this code, please cite the paper and the archived release:
 
-- This version (v2.1.0): https://doi.org/10.5281/zenodo.XXXXXXXX
+- This version (v2.1.0): https://doi.org/10.5281/zenodo.25630344
 - All versions: https://doi.org/10.5281/zenodo.20341328
